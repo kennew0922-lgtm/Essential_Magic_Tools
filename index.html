@@ -5,11 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <audio id="click-magic" preload="auto">
-        <source src="https://socrarius-tool.com/launcher/magic21.mp3" type="audio/mp3">
-    </audio>
-
-    <title>Font list</title>
+    <title>ESSENTIAL MAGIC TOOLS</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Arial, sans-serif;
@@ -194,6 +190,15 @@
         }
 
     </style>
+
+    <!-- ✨効果音魔法準備 ① -->
+<audio id="click-sound" preload="auto">
+  <source src="https://socrarius-tool.com/launcher/magic20.mp3" type="audio/mp3">
+</audio>
+<audio id="click-magic" preload="auto">
+  <source src="https://socrarius-tool.com/launcher/magic21.mp3" type="audio/mp3">
+</audio>
+
 </head>
 <body>
 
@@ -212,29 +217,54 @@
         <table>
             <thead>
                 <tr>
-                    <th style="width: 80%;">Font</th>
-                    <th style="width: 20%;">Preview</th>
+                    <th style="width: 10%;">Font</th>
+                    <th style="width: 90%;">Preview</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><img src="icon1.png" class="preview-img"></td>
-                    <td>Extensions Button<br>Chrome拡張機能へのクイックアクセスボタンを実装<br>Socrariusをアップデート即アップデートできる用にするためのアイテム</td>
+                    <td>
+                    <a href="https://extensions-button.softonic.jp/chrome/extension" target="_blank" rel="noopener noreferrer" ><img src="icon1.png" class="preview-img memory-card" id="click-magic"></a>
+                    </td>
+                    <td>
+                    Extensions Button<br>Chrome拡張機能へのクイックアクセスボタンを実装するChrome拡張機能<br>Socrariusをアップデート即アップデートできる用にするためのアイテムです
+                    </td>
                 </tr>
 
-                
+                <tr>
+                    <td>
+                    <a href="https://apps.microsoft.com/detail/9p8v68p4z78p?hl=ja-JP&gl=JP" ><img src="icon3.png" class="preview-img memory-card" id="click-magic"></a>
+                    </td>
+                    <td>
+                    Mica For Everyone<br>タイトルバーの色を統一するアプリ<br>タイトルバーに白と黒が混ざると三位一体のSocrariusののUIに統一感が出ないので忘れずに用意しまっしょう。
+                    </td>
+                </tr>
 
-                 <tr>
-                 <td>MT Extra</td>
-                <td>
-                <a href="https://socrarius-tool.com/BookofTruth/" class="hidden-door" onclick="openHiddenDoor(event)">
-                <img src="font20.png" alt="吹き出し" class="sao-movie-content">
-                </a>
+                <tr>
+                    <td>
+                    <a href="https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh?hl=ja" target="_blank" rel="noopener noreferrer" ><img src="icon2.png" class="preview-img memory-card" id="click-magic"></a>
+                    </td>
+                    <td>
+                    Dark Reader<br>
+                    ほぼ全てのサイトにダークモードを適用するChrome拡張機能<br>SocrariusのUIに馴染むので便利なアイテムです
+                    </td>
+                </tr>
 
-                <audio id="click-magic" preload="auto">
-                <source src="https://socrarius-tool.com/launcher/magic21.mp3" type="audio/mp3">
-                </audio>
-                </td>
+                <tr>
+                    <td>
+                    <img src="icon4.png" class="preview-img">
+                    </td>
+                    <td>
+                    「Windows標準"Always On Topを起動"するためのAutoHotkey v2」コード<br>
+                    特定のページを最前面に固定でくる便利なアイテム
+                    ※自作する必要があります<br>
+                    　以下のコードをメモ帳にコピーしてファイル名を拡張子含めてalwaysontop.ahkに変更するだけです<br>
+                    #Requires AutoHotkey v2.0<br>
+                    ;💫AlwaysOnTopでアプリを最前面固定💫<br>
+                    Sleep 500 ; 🌸ツールが起動してウィンドウが前に出るまで0.5秒だけ待機<br>
+                    WinSetAlwaysOnTop 1, "A" ; 🌸"A" は現在アクティブなウィンドウを指す魔法！<br>
+                    F12::WinSetAlwaysOnTop 0, "A"  ; 💫間違えてフォルダを固定してしまった場合の対応　F12で解除
+                    </td>
                 </tr>
 
                 </tbody>
@@ -244,6 +274,32 @@
    
 
  <br><br>
+
+ <script>
+  /* ✨効果音魔法準備（一括付与版） */
+  
+  // ① ONLINE STORE用（.shop-card のすべての要素に効果音を登録！）
+  const shopLinks = document.querySelectorAll('.shop-card');
+  const clickSound = document.getElementById('click-sound');
+
+  shopLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      clickSound.currentTime = 0; // 連打対応
+      clickSound.play().catch(e => console.log("Audio play blocked:", e));
+    });
+  });
+
+  // ② ITEM LIST用（.memory-card のすべての要素に効果音を登録！）
+  const magicLinks = document.querySelectorAll('.memory-card');
+  const clickMagic = document.getElementById('click-magic');
+
+  magicLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      clickMagic.currentTime = 0; // 連打対応
+      clickMagic.play().catch(e => console.log("Audio play blocked:", e));
+    });
+  });
+</script>
 
 </body>
 </html>
