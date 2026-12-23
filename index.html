@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <audio id="click-magic" preload="auto">
+        <source src="https://socrarius-tool.com/launcher/magic21.mp3" type="audio/mp3">
+    </audio>
+
+    <title>Font list</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            color: #eeeeee;
+        }
+
+        /* タイトルバナー（高さ65px） */
+        .title-banner {
+            background-color: #000000;
+            height: 65px; 
+            box-sizing: border-box;
+            padding: 15px 20px;
+            border-bottom: 1px solid #333;
+        }
+
+         /* ✨ 変更：バナー用のラッパー（画像がはみ出さないように中央に包む） */
+        .banner-container {
+            width: 100%;
+            background-color: #000000; /* 画像の背景を黒にして馴染ませる */
+            text-align: center;       /* 画像を中央揃えにする */
+        }
+
+        /* ✨ 変更：最上部の画像（固定せず、画面幅に合わせて伸縮するだけ） */
+        .top-banner-img {
+            display: block;
+            width: 100%;         /* 画面の横幅いっぱいに広げる */
+            max-width: 900px;    /* テーブルの最大幅と合わせて一体感を出す */
+            height: auto;        /* 縦横比を崩さずに拡大縮小 */
+            margin: 0 auto;      /* 中央揃え */
+        }
+
+        /* --- 🌸 ヘッダー（黒バー＋ナビ）だけを固定！ --- */
+        .fixed-header {
+            position: fixed;
+            /* 💡 魔法のポイント：top: 0 ではなく、初期状態は通常配置、スクロール時に上部に張り付くように設定！ */
+            position: -webkit-sticky; /* サファリ用 */
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999; /* 重なり順を一番上に */
+            background-color: #1a1a1a;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        .title-banner h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #00a8ff;
+            border-left: 5px solid #008eb6;
+            padding-left: 15px;
+            line-height: 1.2;
+        }
+
+        /* ナビゲーションバー（高さ35px） */
+        .nav-bar {
+            background-color: #000000;
+            height: 35px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 10px;
+            align-items: center;
+            border-bottom: 2px solid #008eb6;
+        }
+
+        .nav-bar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0 15px;
+            line-height: 35px;
+            border-right: 1px solid #444;
+            transition: color 0.3s;
+        }
+
+        /* --- コンテンツエリア --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            /* 🌸 ヘッダーの合計(100px)＋余白分を確保 */
+            padding-top: 20px; 
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #2b2b2b;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* --- 🌸 運命の「Shape Name」バーの固定設定 --- */
+        th {
+            background-color: #008eb6;
+            color: white;
+            position: sticky;
+            /* 🌸 ヘッダー合計 100px の位置に吸着！ */
+            top: 0px; 
+            z-index: 100;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #3d3d3d;    /* ★薄いグレーの区切り線 */
+            border-right: 1px solid #3d3d3d; /* 横線と同じ落ち着いたグレー */
+        }
+
+        .preview-img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* 🌸 セクションタイトル（追加） */
+        .section-title {
+            background: #000;
+            color: #00f2fe;
+            padding: 8px 15px;
+            margin: 15px 0 15px 0;
+            font-size: 14px;
+            font-weight: bold;
+            border-left: 4px solid #00a8ff;
+            letter-spacing: 2px;
+            box-shadow: inset 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+
+    .secret-link {
+        display: inline-block;
+        cursor: default; 
+    }
+
+    .secret-link .preview-img {
+        pointer-events: auto; 
+        transition: none;     
+    }
+    
+    .secret-link:hover, .secret-link:active {
+        text-decoration: none;
+    }
+
+     /* 🌸 解説画像を入れる専用枠BOX */
+        .img-box {
+            display: inline-block;
+            border: 1px solid #008eb6;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0, 168, 255, 0.25);
+            background-color: #000000;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            margin-left: 1.5em;
+            overflow: hidden;
+        }
+
+        .img-box img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+                /* 🌸 嫌味のないメッセージBOX */
+        .intro-box {
+            background: rgba(0, 0, 0, 0.4);            /* 薄い半透明の黒 */
+            border-left: 4px solid #00a8ff;             /* 左側にだけやさしい青いアクセント */
+            border-top: 1px solid rgba(0, 168, 255, 0.2);  /* うっすら細い枠線 */
+            border-right: 1px solid rgba(0, 168, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 168, 255, 0.2);
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin: 20px 0 20px 0;
+            line-height: 1.8;                           /* 文章が読みやすい行間 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+        <div class="banner-container">
+        <img src="https://socrarius-tool.com/favorite_fonts/banner1.jpg" alt="socrarius" class="top-banner-img">
+    </div>
+
+    <div class="fixed-header">
+        <div class="title-banner">
+        <h1>ESSENTIAL MAGIC TOOLS</h1>
+
+    <div class="container">
+        <div class="title-area">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 80%;">Font</th>
+                    <th style="width: 20%;">Preview</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="icon1.png" class="preview-img"></td>
+                    <td>Extensions Button<br>Chrome拡張機能へのクイックアクセスボタンを実装<br>Socrariusをアップデート即アップデートできる用にするためのアイテム</td>
+                </tr>
+
+                
+
+                 <tr>
+                 <td>MT Extra</td>
+                <td>
+                <a href="https://socrarius-tool.com/BookofTruth/" class="hidden-door" onclick="openHiddenDoor(event)">
+                <img src="font20.png" alt="吹き出し" class="sao-movie-content">
+                </a>
+
+                <audio id="click-magic" preload="auto">
+                <source src="https://socrarius-tool.com/launcher/magic21.mp3" type="audio/mp3">
+                </audio>
+                </td>
+                </tr>
+
+                </tbody>
+        </table>
+    </div>
+
+   
+
+ <br><br>
+
+</body>
+</html>
