@@ -106,7 +106,7 @@
 
         /* --- 🌸 運命の「Shape Name」バーの固定設定 --- */
         th {
-            background-color: #008eb6;
+            background-color: #002157;
             color: white;
             position: sticky;
             /* 🌸 ヘッダー合計 100px の位置に吸着！ */
@@ -189,6 +189,43 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
+        /* ✨ SAO風システムメッセージBOX */
+            .sao-message-box {
+            position: relative;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(0, 40, 80, 0.7) 0%, rgba(0, 10, 30, 0.8) 100%);
+            border: 1px solid #00f2fe;
+            border-radius: 0 20px 0 20px; /* SAOっぽい少し角を落としたデザイン */
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2), inset 0 0 15px rgba(0, 242, 254, 0.1);
+            backdrop-filter: blur(8px);
+            margin-top: 10px;
+        }
+
+                .sao-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #000;
+            color: #00f2fe;
+            padding: 2px 10px;
+            font-size: 10px;
+            border: 1px solid #00f2fe;
+            letter-spacing: 2px;
+        }
+
+        /* 🌸 セクションタイトル */
+        .sections-title {
+            background: #000;
+            color: #00f2fe;
+            padding: 8px 15px;
+            margin: 20px 0 15px 0;
+            font-size: 11px;
+            font-weight: bold;
+            border-left: 4px solid #00f2fe;
+            letter-spacing: 2px;
+            box-shadow: inset 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
     </style>
 
     <!-- ✨効果音魔法準備 ① -->
@@ -203,7 +240,7 @@
 <body>
 
         <div class="banner-container">
-        <img src="https://socrarius-tool.com/favorite_fonts/banner1.jpg" alt="socrarius" class="top-banner-img">
+        <a href="https://socrarius-tool.com/Essential_Magic_Tools/top1.jpg" target="_blank" rel="noopener noreferrer" ><img src="https://socrarius-tool.com/Essential_Magic_Tools/top1.webp" alt="socrarius" class="top-banner-img"></a>
     </div>
 
     <div class="fixed-header">
@@ -217,8 +254,8 @@
         <table>
             <thead>
                 <tr>
-                    <th style="width: 10%;">Font</th>
-                    <th style="width: 90%;">Preview</th>
+                    <th style="width: 10%;">Site links</th>
+                    <th style="width: 90%;">Item name and details</th>
                 </tr>
             </thead>
             <tbody>
@@ -227,16 +264,18 @@
                     <a href="https://extensions-button.softonic.jp/chrome/extension" target="_blank" rel="noopener noreferrer" ><img src="icon1.png" class="preview-img memory-card" id="click-magic"></a>
                     </td>
                     <td>
-                    Extensions Button<br>Chrome拡張機能へのクイックアクセスボタンを実装するChrome拡張機能<br>Socrariusをアップデート即アップデートできる用にするためのアイテムです
+                    【Extensions Button】<br>
+                    Chrome拡張機能へのクイックアクセスボタンを実装するChrome拡張機能。<br>Socrariusをアップデート即アップデートできる用にするためのアイテムです。
                     </td>
                 </tr>
 
                 <tr>
                     <td>
-                    <a href="https://apps.microsoft.com/detail/9p8v68p4z78p?hl=ja-JP&gl=JP" ><img src="icon3.png" class="preview-img memory-card" id="click-magic"></a>
+                    <a href="https://apps.microsoft.com/detail/9p8v68p4z78p?hl=ja-JP&gl=JP" target="_blank" rel="noopener noreferrer"><img src="icon3.png" class="preview-img memory-card" id="click-magic"></a>
                     </td>
                     <td>
-                    Mica For Everyone<br>タイトルバーの色を統一するアプリ<br>タイトルバーに白と黒が混ざると三位一体のSocrariusののUIに統一感が出ないので忘れずに用意しまっしょう。
+                    【Mica For Everyone】<br>
+                    タイトルバーの色を統一するアプリ。<br>タイトルバーに白と黒が混ざると三位一体のSocrariusののUIに統一感が出ないので忘れずに用意しまっしょう。
                     </td>
                 </tr>
 
@@ -245,20 +284,28 @@
                     <a href="https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh?hl=ja" target="_blank" rel="noopener noreferrer" ><img src="icon2.png" class="preview-img memory-card" id="click-magic"></a>
                     </td>
                     <td>
-                    Dark Reader<br>
-                    ほぼ全てのサイトにダークモードを適用するChrome拡張機能<br>SocrariusのUIに馴染むので便利なアイテムです
+                    【Dark Reader】<br>
+                    ほぼ全てのサイトにダークモードを適用するChrome拡張機能。<br>
+                    SocrariusのUIに馴染むので便利なアイテムです。
                     </td>
                 </tr>
 
                 <tr>
                     <td>
-                    <img src="icon4.png" class="preview-img">
+                    <a href="https://socrarius-tool.com/Essential_Magic_Tools/alwaysontop.ahk" target="_blank" rel="noopener noreferrer" ><img src="icon4.png" class="preview-img memory-card" id="click-magic"></a>
                     </td>
                     <td>
-                    「Windows標準"Always On Topを起動"するためのAutoHotkey v2」コード<br>
-                    特定のページを最前面に固定でくる便利なアイテム
+                    【「Windows標準"Always On Topを起動"するためのAutoHotkey v2」コード】<br>
+                    特定のページを最前面に固定でくる便利なアイテムです。<br>
+                    ブラウザの上部バーを右クリックして「最前面に固定」で発動<br>
+                    解除する場合は同様の操作で「最前面に固定を解除」です<br>
+                    意図せずフォルダを前面に固定してしまった場合などはF12キーで解除も可能です<br>
+                    💫Socrarius Sub System1（ティラノビルダー）と連携すると特定のアプリを起動した際に自動発動も可能💫<br>
                     ※自作する必要があります<br>
-                    　以下のコードをメモ帳にコピーしてファイル名を拡張子含めてalwaysontop.ahkに変更するだけです<br>
+                    　以下のコードをメモ帳にコピーしてファイル名を拡張子含めてalwaysontop.ahkに変更してください<br>
+                    ※プログラミングが苦手な方は左のアイコンをクリックしてください<br>
+                    　以下のコードが記述された「alwaysontop.ahk」がダウンロードされます<br>
+                    <br>
                     #Requires AutoHotkey v2.0<br>
                     ;💫AlwaysOnTopでアプリを最前面固定💫<br>
                     Sleep 500 ; 🌸ツールが起動してウィンドウが前に出るまで0.5秒だけ待機<br>
@@ -267,13 +314,66 @@
                     </td>
                 </tr>
 
+                <tr>
+                    <td>
+                    <a href="https://www.adobe.com/jp/products/photoshop.html" target="_blank" rel="noopener noreferrer" ><img src="icon5.png" class="preview-img memory-card" id="click-magic"></a>
+                    </td>
+                    <td>
+                    【Photoshop】<br>
+                    画像編集やループ動画の連番書き出しをするための必須ツールです。<br>
+                    色が少し暗くなっても良いから無料でAIにアバターを実装したい場合は、オンラインの変換ツールでループ動画を連番書き出ししても大丈夫♪<br>
+                    まずは無料でできるところから初めてみても良いと思います。<br>
+                    ※アバターが動かない静止画で良いという場合は不要です。<br>
+                    ※Adobeで「Photoshop」を契約するより「フォト」を契約した方が月額1000円ほど安く利用できます。
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                    <a href="https://apps.microsoft.com/detail/9n36kvc52st9?hl=ja-JP&gl=JP" target="_blank" rel="noopener noreferrer" ><img src="icon6.png" class="preview-img memory-card" id="click-magic"></a>
+                    </td>
+                    <td>
+                    【アニメ画像に変換する君】<br>
+                    連番画像をループ動画の「APNG/WebP」に変換するアイテムです。<br>
+                    現状、このアイテムが無いとフル画面のAIアバターを実装するのは困難ですので入手しましょう。<br>
+                    無料の神ツールです。<br>
+                    ※アバターが動かない静止画で良いという場合は不要です。
+                    </td>
+                </tr>
+
                 </tbody>
         </table>
     </div>
 
-   
-
  <br><br>
+
+         <!-- リテラシー -->
+            <div class="sections-title">IMPORTANT MESSAGE</div>
+            <hr style="border: none; border-top: 1px rgba(0,0,0,0);; width: 100%;"> 
+            <div class="sao-message-box">
+            <div class="sao-label">LITERACV</div>
+            <div class="sao-message-content">What do you think is necessary to convey your feelings to others?<br><br>
+Never forget to respect the people who build the convenient tools we use.<br>
+<br>
+Behind the scenes, out of the spotlight, they pour their hearts and souls into making our daily lives more comfortable, our work a little easier, and our creative environments more enjoyable, day and night.<br>
+<br>
+While many paid tools today are remarkably high-performing, there are also numerous free, specialized tools with outstanding capabilities.<br>
+<br>
+Please give your utmost respect to those who offer them completely free of charge, without a single ad.<br>
+<br>
+Even today, with advanced AI at our fingertips, truly great things are never created overnight.<br>
+<br>
+The faster technology evolves, the greater the burden on developers becomes...<br>
+<br>
+It is shortsighted to assume that technological advancement simply eases their workload.<br>
+<br>
+To keep up with—and move beyond—the pace of technology, the burden on developers only continues to grow.<br>
+<br>
+Please keep this in mind whenever you use these tools.<br>
+<br>
+            </div>
+</div>
+           <br><br>
 
  <script>
   /* ✨効果音魔法準備（一括付与版） */
